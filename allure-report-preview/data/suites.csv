@@ -1,0 +1,7 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"Verifies that valid OrangeHRM demo credentials open the authenticated dashboard.","10040","logs in successfully with valid demo credentials","chromium","2026-11-30","passed","2026-11-30","OrangeHRM login","login.spec.js","",""
+"Verifies that valid OrangeHRM demo credentials open the authenticated dashboard.","14656","logs in successfully with valid demo credentials","webkit","2026-11-30","passed","2026-11-30","OrangeHRM login","login.spec.js","",""
+"Verifies that an invalid password is rejected and an error alert is displayed.","10667","rejects invalid credentials with an accessible error","firefox","2026-11-30","passed","2026-11-30","OrangeHRM login","login.spec.js","",""
+"Verifies that an invalid password is rejected and an error alert is displayed.","10822","rejects invalid credentials with an accessible error","webkit","2026-11-30","passed","2026-11-30","OrangeHRM login","login.spec.js","",""
+"Verifies that valid OrangeHRM demo credentials open the authenticated dashboard.","21330","logs in successfully with valid demo credentials","firefox","2026-11-30","passed","2026-11-30","OrangeHRM login","login.spec.js","",""
+"Verifies that an invalid password is rejected and an error alert is displayed.","6915","rejects invalid credentials with an accessible error","chromium","2026-11-30","passed","2026-11-30","OrangeHRM login","login.spec.js","",""

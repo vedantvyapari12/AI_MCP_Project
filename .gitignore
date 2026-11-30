@@ -1,0 +1,12 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/allure-results/
+/allure-results-diagnostic/
+/allure-report/
+/allure-report-current/
+/playwright/.cache/
+/playwright/.auth/
