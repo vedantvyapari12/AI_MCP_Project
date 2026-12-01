@@ -1,21 +1,26 @@
 pipeline {
-    agent {
-        docker {
-            image 'mcr.microsoft.com/playwright:v1.65.1-noble'
-            args '--ipc=host'
-        }
+    agent any
+
+    environment {
+        CI = 'true'
     }
 
     stages {
         stage('Install dependencies') {
             steps {
-                sh 'npm ci'
+                bat 'npm ci'
+            }
+        }
+
+        stage('Install Playwright browsers') {
+            steps {
+                bat 'npx playwright install'
             }
         }
 
         stage('Run Playwright tests') {
             steps {
-                sh 'npm test'
+                bat 'npm test'
             }
         }
     }
