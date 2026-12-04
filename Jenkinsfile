@@ -6,6 +6,13 @@ pipeline {
     }
 
     stages {
+        stage('Prepare Allure results') {
+            steps {
+                bat 'if exist allure-results rmdir /s /q allure-results'
+                bat 'if exist allure-report-current rmdir /s /q allure-report-current'
+            }
+        }
+
         stage('Install dependencies') {
             steps {
                 bat 'npm ci'
@@ -27,7 +34,13 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'allure-results/**, test-results/**', allowEmptyArchive: true
+            script {
+                def allureExitCode = bat(returnStatus: true, script: 'npm run allure:generate')
+                archiveArtifacts artifacts: 'allure-report-current/**, allure-results/**, test-results/**', allowEmptyArchive: true
+                if (allureExitCode != 0) {
+                    error('Allure report generation failed. Check the pipeline logs for details.')
+                }
+            }
         }
     }
 }
